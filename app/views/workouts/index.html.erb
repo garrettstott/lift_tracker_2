@@ -1,0 +1,46 @@
+<div id="workouts">
+  <% @workouts.each do |workout| %>
+    <%= link_to edit_workout_path(workout) do %>
+      <div class="workout">
+        <div class="details-container">
+          <div class="workout-type">
+            <%= workout.type %>
+          </div>
+          <div class="details">
+            <div>
+              Sets <%= workout.total_sets %>
+            </div>
+            <div>&nbsp;&nbsp;|&nbsp;&nbsp;</div>
+            <div>
+              Moved <%= workout.total_moved %>
+            </div>
+          </div>
+          <div class="actions">
+            <%= icon "edit", class: "icon" %>
+          </div>
+        </div>
+        <div class="lifts">
+          <% workout.lifts.each do |lift| %>
+            <div class="lift">
+              <div class="lift-type">
+                <%= lift.lift_type.name %>
+              </div>
+              <div class="lift-sets">
+                <% lift.lift_sets.each do |lift_set| %>
+                  <div class="lift-set">
+                    <div>
+                      <%= lift_set.reps || 'X' %>
+                    </div>
+                    <div>
+                      <%= lift_set.weight || 'X' %>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

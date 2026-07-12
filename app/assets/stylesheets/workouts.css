@@ -1,0 +1,90 @@
+/*  INDEX  */
+#workouts {
+  .workout-type {
+    text-transform: capitalize;
+    font-size: 1.5em;
+  }
+  .workout {
+    border-bottom: 1px solid var(--primary);
+    padding: 16px 0;
+    .lifts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      .lift {
+        .lift-type {
+          text-transform: uppercase;
+        }
+      }
+    }
+    .details-container {
+      margin-bottom: 16px;
+      display: flex;
+      .workout-type, .details, .actions {
+        background: var(--primary);
+        color: var(--white);
+        padding: 6px;
+        border-radius: 6px;
+        margin: 0 6px 0 0;
+        display: flex;
+        * {
+          display: flex;
+          margin: auto 0;
+          * {
+            margin: auto 0;
+          }
+        }
+      }
+    }
+    .lift {
+      .lift-type {
+        text-transform: uppercase;
+      }
+      .lift-sets {
+        .lift-set {
+          display: flex;
+          div {
+            border: 1px solid grey;
+            width: 80px;
+            margin: 0 6px 8px 0;
+          }
+        }
+      }
+    }
+  }
+}
+/*  EDIT  */
+#workout {
+  h1 {
+    text-transform: uppercase;
+  }
+  .workout-type, .lift-type, .lift-set {
+    display: flex;
+    select {
+      width: 100%;
+    }
+  }
+  .lift-type {
+    select {
+      margin-right: 8px;
+    }
+  }
+  .lift-sets {
+    .lift-set {
+      margin-bottom: 4px;
+      h4 {
+        margin: 16px 0 16px 0;
+      }
+      max-width: 416px;
+      justify-content: space-between;
+    }
+    label {
+      margin: 8px;
+    }
+  }
+  .lift, .workout-type {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--primary);
+  }
+}

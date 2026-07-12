@@ -1,0 +1,14 @@
+#navbar {
+  /*position: absolute;*/
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--black);
+  border-bottom: 1px solid var(--primary);
+  display: flex;
+  padding-bottom: 6px;
+  font-size: 1.2em;
+  a {
+    margin-right: 8px;
+  }
+}

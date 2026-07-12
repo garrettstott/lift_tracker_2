@@ -1,0 +1,20 @@
+<div id="workout">
+  <h1>Select Workout</h1>
+<!--  TODO add 'OTHER' option and create a new-->
+  <%#= form_with model: @workout do |workout_form| %>
+    <div>
+      <% WorkoutType.all.each do |workout_type| %>
+        <%= button_to(
+              workout_type.name,
+              workouts_path,
+              params: { workout: { workout_type_name: workout_type.name } },
+              method: :post,
+              class: "btn btn-primary"
+            ) %>
+      <% end %>
+    </div>
+    <div>
+
+    </div>
+  <%# end %>
+</div>

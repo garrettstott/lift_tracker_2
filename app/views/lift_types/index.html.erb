@@ -1,0 +1,30 @@
+<div id="lift-types">
+  <h1>Lift Types</h1>
+  <%= turbo_frame_tag "lift_type_content" do %>
+    <%= form_with model: LiftType.new do |lift_type_form| %>
+      <div class="flex flex-column">
+        <%= lift_type_form.label :new_lift_type %>
+        <%= lift_type_form.text_field :name %>
+      </div>
+      <div>
+        <%= lift_type_form.submit :save, class: 'btn btn-success' %>
+      </div>
+      <% @lift_types.each do |lift_type| %>
+        <div class="lift-type">
+          <div class="name">
+            <%= lift_type.name %>
+          </div>
+          <div>
+            <%= lift_type_form.button type: "submit",
+              formmethod: "delete",
+              formaction: lift_type_path(lift_type.id),
+              data: { turbo_frame: lift_type_form.field_id(:lift_type) },
+              class: "btn btn-danger" do %>
+              <%= icon "trash" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

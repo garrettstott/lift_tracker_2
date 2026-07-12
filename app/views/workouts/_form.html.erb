@@ -1,0 +1,74 @@
+<div id="workout">
+  <%= turbo_frame_tag "workout_content" do %>
+    <h1>Workout</h1>
+    <%= form_with model: @workout do |workout_form| %>
+      <div class="workout-type">
+        <%= workout_form.collection_select :workout_type_id, WorkoutType.all, :id, :name, { prompt: "Select Workout Type" } %>
+      </div>
+
+      <div class="lifts">
+        <%= turbo_frame_tag workout_form.field_id(:lifts) do %>
+          <%= workout_form.fields_for :lifts do |lift_form| %>
+            <div class="lift">
+
+              <div class="lift-type">
+                <%= lift_form.collection_select :lift_type_id, LiftType.all, :id, :name, { prompt: "Select Lift Type" } %>
+                <%= workout_form.button type: "submit",
+                  formmethod: "delete",
+                  formaction: destroy_lift_workouts_path(id: workout_form.object, lift_id: lift_form.object),
+                  data: { turbo_frame: lift_form.field_id(:lift) },
+                  class: "btn btn-danger" do %>
+                  <%= icon "trash" %>
+                <% end %>
+              </div>
+
+              <div class="lift-sets">
+                <div class="lift-set">
+                  <h4>REPS</h4>
+                  <h4>WEIGHT</h4>
+                  <h4>&nbsp;</h4>
+                </div>
+                <%= turbo_frame_tag lift_form.field_id(:lift_sets) do %>
+                  <%= lift_form.fields_for :lift_sets do |lift_set_form| %>
+                    <div class="lift-set">
+                      <%= lift_set_form.text_field :reps %>
+                      <%= lift_set_form.text_field :weight %>
+                      <%= workout_form.button type: "submit",
+                        formmethod: "delete",
+                        formaction: destroy_lift_set_workouts_path(id: workout_form.object, lift_set_id: lift_set_form.object),
+                        data: { turbo_frame: lift_form.field_id(:lift_sets) },
+                        class: "btn btn-danger" do %>
+                        <%= icon "trash" %>
+                      <% end %>
+                    </div>
+                  <% end %>
+                <% end %>
+              </div>
+              <div>
+                <%= workout_form.submit "Add Set",
+                  formmethod: "post",
+                  formaction: add_lift_set_workouts_path(id: workout_form.object, lift_id: lift_form.object),
+                  data: {turbo_frame: lift_form.field_id(:lift_sets)},
+                  class: "btn btn-primary" %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+
+      <div class="flex flex-between">
+        <div>
+          <%= workout_form.submit "Add Lift",
+            formmethod: "post",
+            formaction: add_lift_workouts_path(id: workout_form.object),
+            data: {turbo_frame: workout_form.field_id(:lifts)},
+            class: "btn btn-primary"%>
+        </div>
+
+        <div>
+          <%= workout_form.submit "Save", class: "btn btn-success" %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

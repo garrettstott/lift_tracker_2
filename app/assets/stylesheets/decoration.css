@@ -1,0 +1,7 @@
+.color-primary {
+  color: var(--primary);
+}
+
+.icon {
+  fill: var(--white);
+}

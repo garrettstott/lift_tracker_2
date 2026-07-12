@@ -1,0 +1,15 @@
+#lift-types, #workout-types{
+  .btn-success {
+    margin-bottom: 32px;
+  }
+  .lift-type, .workout-type {
+    border-top: 1px solid var(--primary);
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    .name {
+      text-transform: capitalize;
+      margin: auto 0;
+    }
+  }
+}

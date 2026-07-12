@@ -1,0 +1,20 @@
+input, select {
+  margin: 8px 0;
+  background: none;
+  border: 1px solid var(--white);
+  color: var(--white);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+form {
+  label {
+    text-transform: capitalize;
+  }
+}
+
+input:focus, select:focus {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  outline: none;
+}

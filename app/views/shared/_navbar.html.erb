@@ -1,0 +1,15 @@
+<div id="navbar">
+  <%= link_to 'Workouts', root_path %>
+  <%= link_to 'Start Workout', new_workout_path %>
+  <%= link_to 'Lifts', lift_types_path  %>
+  <%= link_to 'Workout Types', workout_types_path  %>
+  <div class="user">
+    <% if current_user %>
+      <%= button_to 'Logout',
+                    destroy_user_session_path,
+                    method: "delete",
+                    class: "btn btn-primary"
+      %>
+    <% end %>
+  </div>
+</div>
