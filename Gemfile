@@ -18,7 +18,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 # Add any icon library to a Rails app. [https://github.com/Rails-Designer/rails_icons]
-gem "rails_icons", "~> 1.8"
+gem "rails_icons", "~> 1.9"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
