@@ -1,0 +1,57 @@
+.btn {
+  border: none;
+  background: none;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  cursor: pointer;
+}
+
+.btn-success {
+  border: 1px solid green;
+  color: greenyellow;
+  svg path {
+    fill: var(--primary);
+  }
+}
+
+.btn-success:hover {
+  background: greenyellow;
+  color: var(--black);
+  svg path {
+    fill: var(--black);
+  }
+}
+
+.btn-danger {
+  border: 1px solid red;
+  color: red;
+  svg path {
+    fill: red;
+  }
+}
+
+.btn-danger:hover {
+  color: var(--black);
+  background: red;
+  svg path {
+    fill: var(--black);
+  }
+}
+
+.btn-primary {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  svg path {
+    fill: var(--primary);
+  }
+}
+
+.btn-primary:hover {
+  color: var(--black);
+  background: var(--primary);
+  svg path {
+    fill: var(--black);
+  }
+}

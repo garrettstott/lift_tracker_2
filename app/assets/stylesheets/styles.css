@@ -1,0 +1,7 @@
+.content {
+  margin: 2px;
+}
+a, a:hover a:visited {
+  color: var(--white);
+  text-decoration: none;
+}

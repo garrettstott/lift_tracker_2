@@ -1,0 +1,30 @@
+<div id="workout-types">
+  <h1>Lift Types</h1>
+  <%= turbo_frame_tag "workout_type_content" do %>
+    <%= form_with model: WorkoutType.new do |workout_type_form| %>
+      <div class="flex flex-column">
+        <%= workout_type_form.label :new_workout_type %>
+        <%= workout_type_form.text_field :name %>
+      </div>
+      <div>
+        <%= workout_type_form.submit :save, class: 'btn btn-success' %>
+      </div>
+      <% @workout_types.each do |workout_type| %>
+        <div class="workout-type">
+          <div class="name">
+            <%= workout_type.name %>
+          </div>
+          <div>
+            <%= workout_type_form.button type: "submit",
+              formmethod: "delete",
+              formaction: workout_type_path(workout_type.id),
+              data: { turbo_frame: workout_type_form.field_id(:workout_type) },
+              class: "btn btn-danger" do %>
+              <%= icon "trash" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
